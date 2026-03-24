@@ -1,0 +1,30 @@
+{
+  "name": "auditchain",
+  "version": "1.0.0",
+  "description": "Smart contracts for AuditChain - IDS ML OPS Blockchain",
+  "main": "truffle-config.js",
+  "scripts": {
+    "test": "truffle test",
+    "develop": "truffle develop",
+    "migrate": "truffle migrate",
+    "compile": "truffle compile"
+  },
+  "keywords": [
+    "blockchain",
+    "auditchain",
+    "solidity",
+    "truffle"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@openzeppelin/contracts": "^4.9.3",
+    "@openzeppelin/contracts-upgradeable": "^4.9.3",
+    "@truffle/hdwallet-provider": "^2.1.12",
+    "chai": "^4.3.7",
+    "ethereum-waffle": "^4.0.10",
+    "ethers": "^5.7.2",
+    "truffle": "^5.11.0"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Node
+node_modules/
+blockchain/build/
+
+# Data & Results
+datasets/predictive_maintenance/*.csv
+datasets/quality_control/*.csv
+scripts/results/
+docs/figures/*.png
+docs/figures/*.pdf
+
+# Docker
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Airflow
+airflow/logs/
+
+# Environment
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db

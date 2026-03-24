@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trustworthy MLOps Framework</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+        .header { background: linear-gradient(135deg, #1e293b, #334155); padding: 20px 30px; border-bottom: 2px solid #3b82f6; }
+        .header h1 { font-size: 1.5rem; color: #60a5fa; }
+        .header p { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
+        .card { background: #1e293b; border-radius: 10px; padding: 20px; border: 1px solid #334155; }
+        .card h2 { font-size: 1rem; color: #60a5fa; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .card h2 .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot.green { background: #22c55e; }
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #eab308; }
+        .metric { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; }
+        .metric:last-child { border-bottom: none; }
+        .metric .label { color: #94a3b8; font-size: 0.85rem; }
+        .metric .value { color: #f1f5f9; font-weight: 600; font-size: 0.9rem; }
+        .btn { background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 10px; }
+        .btn:hover { background: #2563eb; }
+        .btn:disabled { background: #475569; cursor: not-allowed; }
+        .status-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+        .status-item { background: #1e293b; padding: 8px 16px; border-radius: 8px; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; }
+        .log-area { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; margin-top: 10px; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.75rem; color: #94a3b8; }
+        .log-entry { padding: 2px 0; border-bottom: 1px solid #1e293b; }
+        .slider-group { margin: 8px 0; }
+        .slider-group label { font-size: 0.8rem; color: #94a3b8; }
+        .slider-group input[type=range] { width: 100%; margin-top: 4px; }
+        .slider-value { color: #60a5fa; font-weight: 600; float: right; }
+        select { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; padding: 6px 10px; border-radius: 4px; font-size: 0.8rem; width: 100%; margin-top: 6px; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; }
+        .tag.valid { background: #166534; color: #86efac; }
+        .tag.invalid { background: #991b1b; color: #fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Trustworthy MLOps Framework</h1>
+        <p>MLOps + International Data Spaces + Blockchain &mdash; Manufacturing Intelligence Dashboard</p>
+    </div>
+
+    <div class="container">
+        <div class="status-bar" id="statusBar"></div>
+
+        <div class="grid">
+            <!-- FDPOM Card -->
+            <div class="card">
+                <h2><span class="dot green" id="fdpomDot"></span> FDPOM &mdash; Precision Optimizer</h2>
+                <div class="slider-group">
+                    <label>Data Sensitivity S(t): <span class="slider-value" id="sensVal">0.50</span></label>
+                    <input type="range" min="0" max="100" value="50" id="sensitivitySlider"
+                           oninput="document.getElementById('sensVal').textContent=(this.value/100).toFixed(2)">
+                </div>
+                <div class="slider-group">
+                    <label>Resource Availability C(t): <span class="slider-value" id="resVal">0.80</span></label>
+                    <input type="range" min="0" max="100" value="80" id="resourceSlider"
+                           oninput="document.getElementById('resVal').textContent=(this.value/100).toFixed(2)">
+                </div>
+                <select id="classificationSelect">
+                    <option value="general">General Data</option>
+                    <option value="PII">PII (Personal Data)</option>
+                    <option value="trade_secret">Trade Secret</option>
+                    <option value="financial">Financial Data</option>
+                </select>
+                <button class="btn" onclick="optimizeFDPOM()">Optimize HE Parameters</button>
+                <div id="fdpomResult" style="margin-top: 12px;"></div>
+            </div>
+
+            <!-- HADSE Card -->
+            <div class="card">
+                <h2><span class="dot green" id="hadseDot"></span> HADSE &mdash; Sovereignty Enforcer</h2>
+                <div id="hadseMetrics"></div>
+                <select id="policySelect">
+                    <option value="policy_general_data">General Data Policy</option>
+                    <option value="policy_pii_strict">Strict PII Policy</option>
+                    <option value="policy_trade_secret">Trade Secret Policy</option>
+                </select>
+                <button class="btn" onclick="validateHADSE()">Validate Access</button>
+                <div id="hadseResult" style="margin-top: 12px;"></div>
+            </div>
+
+            <!-- AuditChain Card -->
+            <div class="card">
+                <h2><span class="dot green" id="auditDot"></span> AuditChain &mdash; Blockchain Audit</h2>
+                <div id="auditMetrics"></div>
+                <button class="btn" onclick="verifyChain()">Verify Chain Integrity</button>
+                <button class="btn" onclick="loadRecords()" style="background:#475569;">Load Records</button>
+                <div id="auditResult" style="margin-top: 12px;"></div>
+                <div class="log-area" id="auditLog">Waiting for data...</div>
+            </div>
+
+            <!-- Trainer Card -->
+            <div class="card">
+                <h2><span class="dot green" id="trainerDot"></span> HE-Aware Trainer</h2>
+                <select id="datasetSelect">
+                    <option value="predictive_maintenance">Predictive Maintenance</option>
+                    <option value="quality_control">Quality Control</option>
+                </select>
+                <div class="slider-group">
+                    <label>HE Noise Level: <span class="slider-value" id="noiseVal">0.05</span></label>
+                    <input type="range" min="0" max="50" value="5" id="noiseSlider"
+                           oninput="document.getElementById('noiseVal').textContent=(this.value/100).toFixed(2)">
+                </div>
+                <button class="btn" id="trainBtn" onclick="startTraining()">Start Training</button>
+                <div id="trainerResult" style="margin-top: 12px;"></div>
+            </div>
+
+            <!-- Models Card -->
+            <div class="card">
+                <h2>Trained Models</h2>
+                <button class="btn" onclick="loadModels()" style="background:#475569;">Refresh Models</button>
+                <div class="log-area" id="modelsLog">No models loaded yet.</div>
+            </div>
+
+            <!-- System Info Card -->
+            <div class="card">
+                <h2>System Architecture</h2>
+                <div class="metric"><span class="label">Blockchain</span><span class="value">Ethereum (Ganache)</span></div>
+                <div class="metric"><span class="label">IDS Layer</span><span class="value">HADSE Connectors</span></div>
+                <div class="metric"><span class="label">Encryption</span><span class="value">Adaptive HE (FDPOM)</span></div>
+                <div class="metric"><span class="label">MLOps</span><span class="value">MLflow + Airflow</span></div>
+                <div class="metric"><span class="label">Storage</span><span class="value">MinIO (S3-compatible)</span></div>
+                <div class="metric"><span class="label">Monitoring</span><span class="value">Prometheus + Grafana</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchJSON(url, options = {}) {
+            try {
+                const resp = await fetch(url, options);
+                return await resp.json();
+            } catch (e) {
+                return { error: e.message };
+            }
+        }
+
+        async function checkHealth() {
+            const data = await fetchJSON('/api/health');
+            const bar = document.getElementById('statusBar');
+            bar.innerHTML = '';
+            for (const [name, info] of Object.entries(data)) {
+                const ok = info.status === 'healthy';
+                bar.innerHTML += `<div class="status-item"><span class="dot ${ok ? 'green' : 'red'}"></span>${name.toUpperCase()}: ${ok ? 'Online' : 'Offline'}</div>`;
+                const dot = document.getElementById(name + 'Dot');
+                if (dot) dot.className = `dot ${ok ? 'green' : 'red'}`;
+            }
+        }
+
+        async function optimizeFDPOM() {
+            const data = await fetchJSON('/api/fdpom/optimize', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    sensitivity: parseFloat(document.getElementById('sensVal').textContent),
+                    resource_availability: parseFloat(document.getElementById('resVal').textContent),
+                    data_classification: document.getElementById('classificationSelect').value,
+                })
+            });
+            const el = document.getElementById('fdpomResult');
+            if (data.error) { el.innerHTML = `<div class="metric"><span class="label">Error</span><span class="value" style="color:#ef4444">${data.error}</span></div>`; return; }
+            el.innerHTML = `
+                <div class="metric"><span class="label">Bit Length l(t)</span><span class="value">${data.bit_length}</span></div>
+                <div class="metric"><span class="label">Noise Threshold n(t)</span><span class="value">${data.noise_threshold?.toFixed(4)}</span></div>
+                <div class="metric"><span class="label">Security Level</span><span class="value">${(data.security_level * 100)?.toFixed(1)}%</span></div>
+                <div class="metric"><span class="label">PID Correction</span><span class="value">${data.pid_correction?.toFixed(4)}</span></div>
+            `;
+        }
+
+        async function validateHADSE() {
+            const fdpomRes = document.getElementById('fdpomResult');
+            let bitLength = 256, noise = 0.1;
+            // Try to get from last FDPOM result
+            const metrics = fdpomRes.querySelectorAll('.value');
+            if (metrics.length >= 2) {
+                bitLength = parseFloat(metrics[0].textContent) || 256;
+                noise = parseFloat(metrics[1].textContent) || 0.1;
+            }
+            const policyId = document.getElementById('policySelect').value;
+            const data = await fetchJSON(`/api/hadse/validate?policy_id=${policyId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    data_id: 'dashboard_test',
+                    requester_id: 'dashboard_user',
+                    current_bit_length: bitLength,
+                    current_noise_threshold: noise,
+                    purpose: 'training',
+                    jurisdiction: 'EU',
+                })
+            });
+            const el = document.getElementById('hadseResult');
+            if (data.error) { el.innerHTML = `<span style="color:#ef4444">${data.error}</span>`; return; }
+            el.innerHTML = `
+                <span class="tag ${data.valid ? 'valid' : 'invalid'}">${data.valid ? 'ACCESS GRANTED' : 'ACCESS DENIED'}</span>
+                <div style="margin-top:8px;font-size:0.8rem;color:#94a3b8">${data.message}</div>
+            `;
+        }
+
+        async function verifyChain() {
+            const data = await fetchJSON('/api/auditchain/verify');
+            const el = document.getElementById('auditResult');
+            if (data.error) { el.innerHTML = `<span style="color:#ef4444">${data.error}</span>`; return; }
+            el.innerHTML = `<span class="tag ${data.valid ? 'valid' : 'invalid'}">${data.valid ? 'CHAIN VALID' : 'CHAIN INVALID'}</span>
+                <div class="metric"><span class="label">Chain Length</span><span class="value">${data.chain_length}</span></div>`;
+        }
+
+        async function loadRecords() {
+            const data = await fetchJSON('/api/auditchain/records');
+            const el = document.getElementById('auditLog');
+            if (Array.isArray(data)) {
+                el.innerHTML = data.map(r =>
+                    `<div class="log-entry">[${new Date(r.timestamp * 1000).toLocaleTimeString()}] ${r.event_type} - ${r.data_hash?.substring(0, 12)}...</div>`
+                ).join('') || 'No records yet.';
+            }
+        }
+
+        async function startTraining() {
+            const btn = document.getElementById('trainBtn');
+            btn.disabled = true; btn.textContent = 'Training...';
+            const data = await fetchJSON('/api/trainer/train', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    dataset: document.getElementById('datasetSelect').value,
+                    epochs: 30,
+                    batch_size: 32,
+                    learning_rate: 0.001,
+                    lambda_reg: 0.01,
+                    encryption_noise_level: parseFloat(document.getElementById('noiseVal').textContent),
+                    sensitivity: parseFloat(document.getElementById('sensVal')?.textContent || '0.5'),
+                    resource_availability: parseFloat(document.getElementById('resVal')?.textContent || '0.8'),
+                    use_curriculum: true,
+                })
+            });
+            btn.disabled = false; btn.textContent = 'Start Training';
+            const el = document.getElementById('trainerResult');
+            if (data.error) { el.innerHTML = `<span style="color:#ef4444">${data.error}</span>`; return; }
+            el.innerHTML = `
+                <div class="metric"><span class="label">Run ID</span><span class="value">${data.run_id}</span></div>
+                <div class="metric"><span class="label">Accuracy</span><span class="value">${(data.final_accuracy * 100)?.toFixed(2)}%</span></div>
+                <div class="metric"><span class="label">Loss</span><span class="value">${data.final_loss?.toFixed(4)}</span></div>
+                <div class="metric"><span class="label">Model Hash</span><span class="value" style="font-size:0.7rem">${data.model_hash?.substring(0, 20)}...</span></div>
+                <div class="metric"><span class="label">Time</span><span class="value">${data.elapsed_seconds?.toFixed(1)}s</span></div>
+            `;
+        }
+
+        async function loadModels() {
+            const data = await fetchJSON('/api/trainer/models');
+            const el = document.getElementById('modelsLog');
+            if (Array.isArray(data) && data.length > 0) {
+                el.innerHTML = data.map(m =>
+                    `<div class="log-entry">${m.model_id} | ${m.dataset} | acc=${(m.accuracy * 100).toFixed(1)}% | noise=${m.encryption_noise}</div>`
+                ).join('');
+            } else {
+                el.innerHTML = 'No models trained yet.';
+            }
+        }
+
+        // Auto-refresh health every 30s
+        checkHealth();
+        setInterval(checkHealth, 30000);
+    </script>
+</body>
+</html>

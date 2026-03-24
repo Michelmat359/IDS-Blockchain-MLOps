@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'mlops-trustworthy-framework'
+
+scrape_configs:
+  - job_name: 'fdpom'
+    static_configs:
+      - targets: ['fdpom:8001']
+    metrics_path: '/metrics'
+
+  - job_name: 'hadse'
+    static_configs:
+      - targets: ['hadse:8002']
+    metrics_path: '/metrics'
+
+  - job_name: 'auditchain'
+    static_configs:
+      - targets: ['auditchain:8003']
+    metrics_path: '/metrics'
+
+  - job_name: 'trainer'
+    static_configs:
+      - targets: ['trainer:8004']
+    metrics_path: '/metrics'
+
+  - job_name: 'ml-inference'
+    static_configs:
+      - targets: ['ml-inference:8005']
+    metrics_path: '/metrics'
